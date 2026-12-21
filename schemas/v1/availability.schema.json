@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/volberto/veco-protocol/blob/main/schemas/v1/availability.schema.json",
+  "title": "V.eco Availability Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status"],
+  "properties": {
+    "status": { "type": "string", "enum": ["online", "offline"] },
+    "reason": { "type": "string", "maxLength": 256 }
+  }
+}
