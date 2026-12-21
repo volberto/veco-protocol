@@ -1,0 +1,15 @@
+{
+  "protocol": "veco",
+  "version": 1,
+  "message_id": "019b0000-0000-7000-8000-000000000005",
+  "type": "command_result",
+  "installation_id": "8e4d9d5e-2e42-4f76-a9bd-5cba1c2a9e10",
+  "device_id": "f8ab43e2-7e85-4a14-bc22-1d1b7f35e310",
+  "timestamp": "2026-12-20T18:30:03Z",
+  "payload": {
+    "command_id": "019b0000-0000-7000-8000-000000000004",
+    "status": "succeeded",
+    "result": {},
+    "error": null
+  }
+}
