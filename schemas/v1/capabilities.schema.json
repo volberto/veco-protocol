@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/volberto/veco-protocol/blob/main/schemas/v1/capabilities.schema.json",
+  "title": "V.eco Capabilities Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["capabilities"],
+  "properties": {
+    "capabilities": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_-]*)+$", "maxLength": 128 },
+          "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+          "metadata": { "type": "object" }
+        }
+      },
+      "uniqueItems": true
+    }
+  }
+}
