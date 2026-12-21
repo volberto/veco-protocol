@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/volberto/veco-protocol/blob/main/schemas/v1/telemetry.schema.json",
+  "title":"V.eco telemetry payload",
+  "type":"object","additionalProperties":false,
+  "required":["metrics","measured_at"],
+  "properties":{
+    "measured_at":{"type":"string","format":"date-time"},
+    "metrics":{"type":"object","minProperties":1,"additionalProperties":{"type":["number","integer","boolean","string","null"]}},
+    "units":{"type":"object","additionalProperties":{"type":"string","maxLength":32}}
+  }
+}
