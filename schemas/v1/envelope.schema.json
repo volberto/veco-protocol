@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/volberto/veco-protocol/blob/main/schemas/v1/envelope.schema.json",
+  "title": "V.eco Protocol v1 Envelope",
+  "description": "Envelope comum das mensagens V.eco Protocol v1.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "protocol",
+    "version",
+    "message_id",
+    "type",
+    "installation_id",
+    "device_id",
+    "timestamp",
+    "payload"
+  ],
+  "properties": {
+    "protocol": { "const": "veco" },
+    "version": { "const": 1 },
+    "message_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "type": {
+      "type": "string",
+      "enum": [
+        "availability",
+        "state",
+        "capabilities",
+        "telemetry",
+        "event",
+        "command",
+        "command_result"
+      ]
+    },
+    "installation_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "device_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "payload": { "type": "object" }
+  }
+}
