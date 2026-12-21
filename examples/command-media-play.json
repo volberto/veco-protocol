@@ -1,0 +1,11 @@
+{
+  "protocol":"veco","version":1,"message_id":"01JEVCO000000000000000001",
+  "type":"command","installation_id":"inst_demo","device_id":"android_living_room",
+  "timestamp":"2026-12-20T12:00:00Z",
+  "payload":{
+    "command_id":"d9428888-122b-4f4b-9b3c-0f5d5c7f1a01",
+    "capability":"media.player","action":"play",
+    "parameters":{"source_uri":"https://media.example.test/demo.mp3"},
+    "expires_at":"2026-12-20T12:00:30Z","requested_by":"manager"
+  }
+}
