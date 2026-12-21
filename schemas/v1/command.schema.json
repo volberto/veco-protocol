@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/volberto/veco-protocol/blob/main/schemas/v1/command.schema.json",
+  "title": "V.eco Command Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["command_id", "capability", "action", "parameters", "expires_at"],
+  "properties": {
+    "command_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "capability": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_-]*)+$" },
+    "action": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$" },
+    "parameters": { "type": "object" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "correlation_id": { "type": "string", "maxLength": 128 }
+  }
+}
