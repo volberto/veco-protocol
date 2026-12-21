@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/volberto/veco-protocol/blob/main/schemas/v1/state.schema.json",
+  "title": "V.eco Device State Payload",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "display_name": { "type": "string", "maxLength": 128 },
+    "platform": { "type": "string", "maxLength": 64 },
+    "agent_version": { "type": "string", "maxLength": 64 },
+    "ip_addresses": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 64 },
+      "maxItems": 16
+    },
+    "last_seen": { "type": "string", "format": "date-time" }
+  }
+}
