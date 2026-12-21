@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/volberto/veco-protocol/blob/main/schemas/v1/command-result.schema.json",
+  "title": "V.eco Command Result Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["command_id", "status"],
+  "properties": {
+    "command_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "status": { "type": "string", "enum": ["accepted", "succeeded", "failed", "rejected", "expired"] },
+    "result": { "type": "object" },
+    "error": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "message"],
+          "properties": {
+            "code": { "type": "string", "maxLength": 128 },
+            "message": { "type": "string", "maxLength": 1024 }
+          }
+        }
+      ]
+    }
+  }
+}
