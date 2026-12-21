@@ -11,6 +11,8 @@
     "action": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$" },
     "parameters": { "type": "object" },
     "expires_at": { "type": "string", "format": "date-time" },
-    "correlation_id": { "type": "string", "maxLength": 128 }
+    "correlation_id": { "type": "string", "maxLength": 128 },
+    "requested_by": { "type": "string", "maxLength": 128 },
+    "idempotency_key": { "type": "string", "maxLength": 128 }
   }
 }
